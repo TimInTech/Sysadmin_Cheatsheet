@@ -9,7 +9,8 @@ Danke, dass du das Sysadmin-Cheatsheet verbessern möchtest. Fehlerhinweise sind
 3. **Ehrlich kennzeichnen.** Unter getesteten Befehlen steht `Getestet auf: …` mit System und Version, zum Beispiel `Getestet auf: Ubuntu 26.04`. Ungetestetes ist als **nicht getestet** markiert.
 4. **Gefährliche Befehle** bekommen davor eine Warnung, die sagt, was verloren gehen kann, und möglichst einen Probelauf und einen Rollback.
 5. **Keine Dubletten.** Erst suchen, ob es das Thema schon gibt, und dann die vorhandene Seite ergänzen oder verlinken.
-6. **Keine Secrets und keine privaten Daten:** keine Passwörter, Tokens, echten Benutzernamen, privaten IP-Adressen oder Hostnamen aus dem eigenen Netz. Platzhalter heißen `PLATZHALTER` oder sind sprechend benannt, etwa `benutzer@server_ip`.
+6. **Kopierbare Blöcke:** In Einsteigerseiten steht pro Codeblock nur eine Aktion. Prüfung, Installation, Reset und Rollback sind getrennt. Beispielpakete ausdrücklich als Beispiele kennzeichnen. Gerätespezifische Werte nicht als scheinbar ausführbare Befehle präsentieren.
+7. **Keine Secrets und keine privaten Daten:** keine Passwörter, Tokens, echten Benutzernamen, privaten IP-Adressen oder Hostnamen aus dem eigenen Netz. Platzhalter heißen `PLATZHALTER` oder sind sprechend benannt, etwa `benutzer@server_ip`.
 
 ## 2. Seitenaufbau
 
@@ -41,13 +42,14 @@ Code-Kommentare in Skripten sind auf Englisch, der Text auf Deutsch. Neue Seiten
    ```bash
    git diff --check
    npx -y markdownlint-cli2 "**/*.md"
+   python3 scripts/check_docs.py
    ```
 
 3. Links prüfen, zum Beispiel mit `curl -sIL -o /dev/null -w '%{http_code}\n' URL`.
 4. Für Commits die GitHub-No-Reply-Adresse verwenden, damit die private E-Mail nicht öffentlich wird ([GitHub-Hilfe](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address)).
 5. Im Pull Request kurz beschreiben, was sich ändert und worauf es getestet wurde.
 
-Gemergt wird nach Durchsicht durch den Maintainer. Die Prüfungen in GitHub Actions (markdownlint, Toolkit-Tests) müssen grün sein.
+Gemergt wird nach Durchsicht durch den Maintainer. Die Prüfungen in GitHub Actions (Markdown, interne Links, Toolkit-Tests) müssen grün sein. Ein grüner Dokumentationscheck belegt keine Ausführung der Windows-Befehle auf echter Hardware.
 
 ## 4. Was nicht hinein soll
 
