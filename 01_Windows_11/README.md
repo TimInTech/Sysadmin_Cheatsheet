@@ -2,6 +2,8 @@
 
 [Zur Startseite](../README.md)
 
+![Vier Schritte nach einer Windows-Neuinstallation](../assets/windows-neuinstallation.svg)
+
 **Schnellstart nach einer Neuinstallation:** [Windows, Treiber und Programme aktualisieren](01_Update_und_Upgrade.md). Für regelmäßige Updates steht dort auch eine kurze Tabelle mit den wichtigsten Befehlen.
 
 - [01 Updates und Treiber](01_Update_und_Upgrade.md): Windows Update, optionale Treiber, Store-Apps, `winget upgrade --all` und Hilfe bei blockierten PowerShell-Skripten.
