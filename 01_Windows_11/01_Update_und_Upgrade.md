@@ -53,6 +53,22 @@ winget install --id Mozilla.Firefox --exact
 
 Die Firefox-ID ist ein vollständig ausführbares Beispiel. Bei anderen Programmen die ID aus `winget search` übernehmen.
 
+## Wenn eine heruntergeladene PowerShell-Skriptdatei nicht startet
+
+**Nur für `.ps1`-Skriptdateien**, nicht für die oben gezeigten Einzelbefehle. Öffne **Windows PowerShell** und prüfe zuerst:
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+Steht bei `MachinePolicy` oder `UserPolicy` etwas anderes als `Undefined`, gilt eine Vorgabe der Organisation. Diese Anleitung kann sie nicht überschreiben. Auf einem privaten PC kannst du die Ausführung **nur für das aktuelle Fenster** erlauben:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+```
+
+Schließe das Fenster, um diese Freigabe zu beenden. Ist eine **vertrauenswürdige, zuvor geprüfte** Skriptdatei aus dem Internet weiterhin blockiert, kannst du sie gezielt im Explorer per Rechtsklick → **Eigenschaften → Zulassen** freigeben. Wenn Windows eine Meldung zu App-Schutz, SmartScreen oder Administratorrechten zeigt, ist das eine andere Sperre; die Ausführungsrichtlinie behebt sie nicht.
+
 ## Wenn winget nicht gefunden wird
 
 Öffne **Microsoft Store**, suche **App-Installer** von Microsoft, installiere oder aktualisiere ihn und öffne danach ein neues PowerShell-Fenster. Prüfe mit `winget --version`. Weitere Hinweise stehen unter [Programme installieren](02_Standardsoftware_Deployment.md).
