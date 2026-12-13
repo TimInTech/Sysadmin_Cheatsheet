@@ -2,6 +2,10 @@
 
 [Zur Windows-Übersicht](README.md) · [Programme installieren](02_Standardsoftware_Deployment.md)
 
+![Windows Update, Treiber, Store und Programme in vier Schritten](../assets/windows-neuinstallation.svg)
+
+**So benutzt du diese Seite:** Arbeite die Schritte von oben nach unten ab. Kopiere nur den Befehl für den gerade beschriebenen Schritt.
+
 Diese Befehle funktionieren in **PowerShell**. Öffne PowerShell über das Startmenü. Nur wenn Windows für eine Installation Administratorrechte verlangt, starte sie als Administrator. Für normale Updates brauchst du kein zusätzliches PowerShell-Modul und musst die Ausführungsrichtlinie nicht ändern.
 
 ## Nach einer Windows-Neuinstallation
