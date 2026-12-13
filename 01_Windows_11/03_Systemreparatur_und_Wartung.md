@@ -129,16 +129,13 @@ Rollback: Falls ein Auftrag faelschlich geloescht wurde, Dateien aus `%temp%\Pri
 
 ### 5.1 WMI-Repository reparieren
 Wenn Skripte oder System-Tools unerwartete Fehler werfen, kann das Windows Management Instrumentation (WMI) Repository beschädigt sein.
+**Nur bei konkreten WMI-Fehlern.** Die Prüfung ändert nichts:
+
 ```cmd
-:: Konsistenz prüfen
 winmgmt /verifyrepository
-
-:: Reparatur versuchen (rettet intakte Teile)
-winmgmt /salvagerepository
-
-:: Komplett zurücksetzen (Vorsicht, kann andere Apps beeinträchtigen!)
-winmgmt /resetrepository
 ```
+
+Falls die Prüfung ausdrücklich eine Inkonsistenz meldet und ein Backup vorliegt, kann ein Administrator gezielt `winmgmt /salvagerepository` prüfen. `winmgmt /resetrepository` gehört nicht in eine Kopieranleitung: Der Reset kann installierte Programme beeinträchtigen.
 
 ### 5.2 Event-Logs via PowerShell auslesen
 Häufige Abstürze oder Fehler im System lassen sich am besten über das Windows Ereignisprotokoll (Event Viewer) nachvollziehen.
@@ -185,16 +182,8 @@ Checkpoint-Computer -Description "Manuelle Reparatur" -RestorePointType MODIFY_S
 
 ### 6.2 Inplace-Upgrade vorbereiten
 Wenn alles fehlschlägt und Windows repariert werden muss, ohne Daten zu verlieren:
-```powershell
-Reg.exe Add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion" /v AllowInplaceUpgrade /t REG_DWORD /f /d 1
-```
+Ein Inplace-Upgrade nicht durch einen unbestätigten Registry-Wert vorbereiten. Erst Backup und BitLocker-Wiederherstellungsschlüssel sichern und dann das offizielle Windows-Installationsmedium verwenden.
 
 ### 6.3 PowerShell Ausführungsrichtlinien anpassen
 Oft scheitern Reparaturskripte an fehlenden Rechten:
-```powershell
-# Eigene Rechte prüfen
-whoami /priv
-
-# Skriptausführung erlauben (RemoteSigned)
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
-```
+Einzelne PowerShell-Befehle brauchen keine geänderte Ausführungsrichtlinie. Nur wenn eine geprüfte `.ps1`-Datei blockiert wird, gelten die [Schritte zur vorübergehenden Freigabe](01_Update_und_Upgrade.md#wenn-eine-heruntergeladene-powershell-skriptdatei-nicht-startet).
