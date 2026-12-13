@@ -15,16 +15,21 @@ Diese Befehle funktionieren in **PowerShell**. Öffne PowerShell über das Start
 2. **Neu starten und nochmals suchen.** Wiederhole das, bis keine wichtigen Updates mehr angeboten werden.
 3. **Treiber prüfen:** Öffne **Einstellungen → Windows Update → Erweiterte Optionen → Optionale Updates → Treiberupdates**. Installiere optionale Treiber nur, wenn du sie benötigst oder ein Gerät Probleme macht. Für fehlende Grafik-, Chipsatz- oder Gerätetreiber nutze die offizielle Supportseite des PC- oder Geräteherstellers.
 4. **Microsoft Store öffnen:** Gehe zu **Bibliothek → Updates abrufen**. Je nach Store-Version heißt die Schaltfläche etwas anders.
-5. **Programme prüfen und aktualisieren:**
+5. **Verfügbare Programmupdates anzeigen:**
 
    ```powershell
    winget upgrade
+   ```
+
+6. **Wenn alle angezeigten Programme aktualisiert werden sollen:**
+
+   ```powershell
    winget upgrade --all
    ```
 
-   Prüfe die Liste aus dem ersten Befehl, bevor du den zweiten ausführst. Bei manchen Installationsprogrammen erscheinen Rückfragen oder Administratorabfragen.
+   Bei manchen Installationsprogrammen erscheinen Rückfragen oder Administratorabfragen.
 
-6. **Persönliche Programme installieren:** Siehe [Programme installieren](02_Standardsoftware_Deployment.md). Lade einzelne Installationsdateien nur von der offiziellen Herstellerseite herunter.
+7. **Persönliche Programme installieren:** Siehe [Programme installieren](02_Standardsoftware_Deployment.md). Lade einzelne Installationsdateien nur von der offiziellen Herstellerseite herunter.
 
 ## Während des Betriebs: regelmäßiger Kurzcheck
 
@@ -38,20 +43,9 @@ Diese Befehle funktionieren in **PowerShell**. Öffne PowerShell über das Start
 
 Nach größeren Windows- oder Treiberupdates bei Aufforderung neu starten. `winget upgrade --all` aktualisiert nur Programme, die winget erkennt und für die ein Upgrade verfügbar ist; einzelne Herstellerprogramme können eigene Updates haben.
 
-## Einzelne Programme mit winget
+## Einzelne Programme installieren oder aktualisieren
 
-```powershell
-# Paket suchen und genaue ID ablesen
-winget search Firefox
-
-# Nur ein bestimmtes Paket aktualisieren
-winget upgrade --id Mozilla.Firefox --exact
-
-# Ein Programm installieren
-winget install --id Mozilla.Firefox --exact
-```
-
-Die Firefox-ID ist ein vollständig ausführbares Beispiel. Bei anderen Programmen die ID aus `winget search` übernehmen.
+Jede Aktion hat einen eigenen Codeblock mit Erklärung unter [Programme installieren und aktualisieren](02_Standardsoftware_Deployment.md). Das konkrete Firefox-Beispiel dort nur ausführen, wenn Firefox installiert oder gewünscht ist.
 
 ## Wenn eine heruntergeladene PowerShell-Skriptdatei nicht startet
 
