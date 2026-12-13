@@ -64,17 +64,7 @@ winget install --id Microsoft.PowerToys --exact
 
 **Hinweis:** Eine installierte App ist damit noch nicht eingerichtet. Bei Bitwarden benötigst du beispielsweise dein eigenes Konto; Passwörter werden durch den Befehl nicht übertragen.
 
-## 3. Andere App suchen
-
-Suche zum Beispiel nach Thunderbird:
-
-```powershell
-winget search Thunderbird
-```
-
-Die Ausgabe zeigt den exakten Paketnamen und die ID. Damit lässt sich gezielt eine andere App auswählen. Bitte keinen Beispielnamen blind durch einen geratenen Namen ersetzen.
-
-## 4. Programme später aktualisieren
+## 3. Programme später aktualisieren
 
 Zuerst nur anzeigen, was verfügbar ist:
 
@@ -90,21 +80,9 @@ winget upgrade --all
 
 winget erfasst nicht zwingend jedes installierte Programm. Für Microsoft-Store-Apps zusätzlich **Microsoft Store → Bibliothek → Updates abrufen** prüfen. Für Windows und Treiber siehe [Updates und Treiber](01_Update_und_Upgrade.md).
 
-## 5. Programme auf einen neuen PC übernehmen
+## Weitere Programme und ein Gerätewechsel
 
-**Optional für einen Gerätewechsel.** Auf dem alten PC eine Liste der erkannten Apps auf dem Desktop speichern:
-
-```powershell
-winget export --output "$env:USERPROFILE\Desktop\programme.json"
-```
-
-Die Datei `programme.json` auf den Desktop des neuen PCs kopieren. Dort nur ausführen, wenn die Liste geprüft wurde und die enthaltenen Apps gewünscht sind:
-
-```powershell
-winget import --import-file "$env:USERPROFILE\Desktop\programme.json"
-```
-
-Die Liste enthält keine persönlichen Dateien, Programmeinstellungen oder Lizenzschlüssel. Nicht erkannte Apps müssen einzeln installiert werden.
+Für eine andere App kannst du sie mit `winget search` suchen. Wenn du eine ganze Programmliste auf einen neuen PC übernehmen möchtest, folge der [Ersteinrichtungs-Checkliste](../11_Ersteinrichtung/01_Checkliste_Windows_und_Ubuntu.md#4-programme-installieren). Das ist ein optionaler Schritt für die Person, die den Rechner einrichtet.
 
 ## Wenn winget fehlt
 
