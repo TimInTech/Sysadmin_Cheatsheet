@@ -1,5 +1,7 @@
 # 09 BitLocker und TPM (Windows 11)
 
+**Fortgeschrittenes Kapitel:** Die Laufwerksbuchstaben und Schutzmechanismen vor jedem Befehl prüfen. Die Befehle hier sind keine allgemeine Installations- oder Update-Checkliste.
+
 BitLocker schuetzt Windows-Systemlaufwerke und Datenlaufwerke, kann bei Firmware-, TPM- oder Boot-Aenderungen aber auch legitime Admins aussperren. Erst pruefen, dann entsperren oder Schutz kurzzeitig pausieren.
 
 Quellen:
@@ -84,38 +86,11 @@ manage-bde -protectors -enable C:
 
 ## 4. Datenlaufwerk entsperren
 
-```powershell
-# Verschluesseltes Datenlaufwerk mit Recovery-Key-Datei entsperren
-manage-bde -unlock D: -RecoveryKey "E:\RecoveryKey.bek"
+**Nur für das eigene Laufwerk und mit vorhandenem Wiederherstellungsschlüssel.** Die Laufwerksbuchstaben sind auf jedem PC anders. Öffne das gesperrte Laufwerk im Explorer und gib den Wiederherstellungsschlüssel in der Windows-Abfrage ein. Den Schlüssel nicht in Chats oder eine geteilte PowerShell kopieren.
 
-# Alternativ mit Recovery-Passwort interaktiv in einer sicheren Admin-Sitzung arbeiten
-manage-bde -unlock D: -RecoveryPassword
-```
+## 5. BitLocker deaktivieren
 
-Verifikation:
-
-```powershell
-manage-bde -status D:
-```
-
-## 5. BitLocker deaktivieren nur mit Auftrag
-
-> **Warnung:** `manage-bde -off` entschluesselt das Laufwerk und entfernt den Schutz. Vorher Datenbackup, Recovery-Key-Nachweis, Wartungsfenster und Geraetezuordnung pruefen.
-
-```powershell
-# BitLocker fuer ein Datenlaufwerk deaktivieren
-manage-bde -off D:
-
-# Fortschritt beobachten
-manage-bde -status D:
-```
-
-Rollback:
-
-```powershell
-# Schutz nach Abschluss wieder aktivieren, wenn die Deaktivierung nur temporaer war
-manage-bde -on D: -RecoveryPassword
-```
+Das Entschlüsseln eines Laufwerks dauert und entfernt den Schutz. Diese Aktion gehört nicht in eine allgemeine Kopieranleitung. Auf einem eigenen Gerät unter **Systemsteuerung → BitLocker-Laufwerkverschlüsselung** das richtige Laufwerk auswählen, erst den Wiederherstellungsschlüssel und das Backup verifizieren und dann bewusst entschlüsseln.
 
 ## 6. Microsoft Defender Status
 
