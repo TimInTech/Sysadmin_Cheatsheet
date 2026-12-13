@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-labelledby="title desc">
+<title id="title">Programme auswählen: jeweils nur einen Befehl kopieren</title>
+<desc id="desc">Beispiele für Browser, Passwortmanager, Medienplayer, Archivprogramm und Office. Jede App hat im Text darunter ihren eigenen Installationsbefehl.</desc>
+<rect width="1000" height="580" rx="32" fill="#f3f6fa"/>
+<text x="54" y="74" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#172334">Welche Programme brauchst du?</text>
+<text x="54" y="112" font-family="Arial,sans-serif" font-size="20" fill="#516174">Dies sind Beispiele. Wähle eine App und kopiere nur ihren Befehl.</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="54" y="153" width="282" height="105" rx="18" fill="#fff" stroke="#d7e0eb"/><text x="195" y="194" font-size="23" font-weight="700" fill="#172334">Chrome oder Firefox</text><text x="195" y="225" font-size="18" fill="#516174">Internet</text>
+<rect x="359" y="153" width="282" height="105" rx="18" fill="#fff" stroke="#d7e0eb"/><text x="500" y="194" font-size="23" font-weight="700" fill="#172334">Bitwarden</text><text x="500" y="225" font-size="18" fill="#516174">Passwörter</text>
+<rect x="664" y="153" width="282" height="105" rx="18" fill="#fff" stroke="#d7e0eb"/><text x="805" y="194" font-size="23" font-weight="700" fill="#172334">VLC</text><text x="805" y="225" font-size="18" fill="#516174">Videos und Musik</text>
+<rect x="205" y="281" width="282" height="105" rx="18" fill="#fff" stroke="#d7e0eb"/><text x="346" y="322" font-size="23" font-weight="700" fill="#172334">7-Zip</text><text x="346" y="353" font-size="18" fill="#516174">ZIP-Dateien</text>
+<rect x="512" y="281" width="282" height="105" rx="18" fill="#fff" stroke="#d7e0eb"/><text x="653" y="322" font-size="23" font-weight="700" fill="#172334">LibreOffice</text><text x="653" y="353" font-size="18" fill="#516174">Dokumente</text>
+</g>
+<rect x="54" y="425" width="892" height="103" rx="19" fill="#dbe9ff"/>
+<text x="83" y="464" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#173f7b">Ein Block = eine Aktion</text>
+<text x="83" y="494" font-family="Arial,sans-serif" font-size="18" fill="#24466f">Wenn du keine weitere App möchtest, musst du keinen weiteren Befehl ausführen.</text>
+</svg>
