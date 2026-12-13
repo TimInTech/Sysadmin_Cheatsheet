@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+<title id="title">Windows nach der Neuinstallation: vier einfache Schritte</title>
+<desc id="desc">Erst Windows Update, dann Treiber prüfen, Store-Apps prüfen und gewünschte Programme installieren.</desc>
+<rect width="1000" height="680" rx="32" fill="#f3f6fa"/>
+<text x="54" y="75" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#172334">Neuer Windows-PC? So gehst du vor.</text>
+<text x="54" y="111" font-family="Arial,sans-serif" font-size="20" fill="#516174">Jeden Schritt einzeln erledigen. Danach erst zum nächsten.</text>
+<g font-family="Arial,sans-serif">
+<rect x="54" y="148" width="892" height="107" rx="19" fill="#fff" stroke="#d7e0eb"/>
+<circle cx="107" cy="202" r="31" fill="#1e5ab4"/><text x="97" y="213" font-size="30" font-weight="700" fill="#fff">1</text>
+<text x="165" y="194" font-size="25" font-weight="700" fill="#172334">Windows Update</text><text x="165" y="226" font-size="18" fill="#516174">Nach Updates suchen, installieren, bei Bedarf neu starten.</text>
+<rect x="54" y="272" width="892" height="107" rx="19" fill="#fff" stroke="#d7e0eb"/>
+<circle cx="107" cy="326" r="31" fill="#1e5ab4"/><text x="97" y="337" font-size="30" font-weight="700" fill="#fff">2</text>
+<text x="165" y="318" font-size="25" font-weight="700" fill="#172334">Treiber prüfen</text><text x="165" y="350" font-size="18" fill="#516174">Optionale Treiber nur bei Bedarf auswählen.</text>
+<rect x="54" y="396" width="892" height="107" rx="19" fill="#fff" stroke="#d7e0eb"/>
+<circle cx="107" cy="450" r="31" fill="#1e5ab4"/><text x="97" y="461" font-size="30" font-weight="700" fill="#fff">3</text>
+<text x="165" y="442" font-size="25" font-weight="700" fill="#172334">Microsoft Store</text><text x="165" y="474" font-size="18" fill="#516174">Bibliothek öffnen und App-Updates abrufen.</text>
+<rect x="54" y="520" width="892" height="107" rx="19" fill="#fff" stroke="#d7e0eb"/>
+<circle cx="107" cy="574" r="31" fill="#1e5ab4"/><text x="97" y="585" font-size="30" font-weight="700" fill="#fff">4</text>
+<text x="165" y="566" font-size="25" font-weight="700" fill="#172334">Programme auswählen</text><text x="165" y="598" font-size="18" fill="#516174">Nur die Apps installieren, die du wirklich möchtest.</text>
+</g></svg>
