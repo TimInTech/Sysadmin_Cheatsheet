@@ -2,39 +2,44 @@
 
 Befehle für die Diagnose und Reparatur der Netzwerk-Infrastruktur unter Windows 11. Diese Befehle helfen oft bei undefinierbaren Verbindungsproblemen, WLAN-Abbrüchen oder IP-Konflikten.
 
-## 1. Komplettes Netzwerk-Reset (Der "Heilige Gral")
+## 1. Netzwerk prüfen und gezielt reparieren
 
-Führe diese Befehle als Administrator (CMD) aus, wenn das Netzwerk streikt. Sie setzen den Netzwerk-Stack komplett zurück. Nach Ausführung ist ein Neustart zwingend erforderlich!
+**Jeden Block einzeln ausführen.** Für normales Aktualisieren von Windows sind diese Befehle nicht erforderlich.
 
-```cmd
-:: 1. Winsock-Katalog zurücksetzen (repariert kaputte Sockets und LSPs)
-netsh winsock reset
+### DNS-Cache leeren
 
-:: 2. TCP/IP-Stack zurücksetzen (stellt Standardkonfiguration her)
-netsh int ip reset
+Wenn Webseiten trotz bestehender Verbindung nicht erreichbar sind, zuerst diesen harmlosen Schritt in **PowerShell** versuchen:
 
-:: 3. DNS-Cache leeren (behebt Probleme bei Namensauflösung)
+```powershell
 ipconfig /flushdns
-
-:: 4. Aktuelle IP-Adresse(n) freigeben
-ipconfig /release
-
-:: 5. Neue IP-Adresse(n) vom DHCP-Server anfordern
-ipconfig /renew
 ```
+
+### Netzwerk-Stack zurücksetzen
+
+Nur wenn die einfache Prüfung nicht hilft. **PowerShell als Administrator** öffnen, den folgenden Block ausführen und danach Windows neu starten. VPN- oder Netzwerkeinstellungen können anschließend eine neue Einrichtung erfordern.
+
+```powershell
+netsh winsock reset
+netsh int ip reset
+```
+
+`ipconfig /release` und `ipconfig /renew` unterbrechen die aktuelle Netzwerkverbindung und sind nur bei einer konkreten DHCP-Störung sinnvoll. Sie gehören nicht zum allgemeinen Reset.
 
 ## 2. WLAN / Wi-Fi Diagnose
 
-```cmd
-:: Alle gespeicherten WLAN-Profile anzeigen
+Gespeicherte WLAN-Profile anzeigen:
+
+```powershell
 netsh wlan show profiles
+```
 
-:: Details zu einem gespeicherten WLAN-Profil anzeigen
-netsh wlan show profile name="WLAN-Name"
+WLAN-Bericht erzeugen:
 
-:: Detaillierten HTML-Report über die WLAN-Historie generieren (hilft bei Abbrüchen)
+```powershell
 netsh wlan show wlanreport
 ```
+
+Für ein bestimmtes Profil den Namen aus der vorherigen Ausgabe verwenden. Die Zeile mit einem erfundenen WLAN-Namen ist bewusst kein Kopierbefehl.
 
 Klartext-Passwörter nicht in Befehlen dokumentieren oder unnötig ausgeben.
 
@@ -44,16 +49,23 @@ Falls ein Programm durch falsche Firewall-Regeln blockiert wird:
 
 > **Warnung:** `netsh advfirewall reset` entfernt angepasste Firewall-Regeln. Vorher Regeln exportieren oder dokumentieren, besonders auf Remote-Systemen.
 
-```cmd
-:: Backup der aktuellen Firewall-Regeln
-netsh advfirewall export "%USERPROFILE%\Desktop\firewall-backup.wfw"
+**Nur für gezielte Reparaturen.** Ein Reset löscht bestehende Firewall-Regeln und kann VPN, Freigaben oder Remotezugriff unterbrechen. Vorher sichern und nur am Gerät selbst ausführen.
 
-:: Windows Defender Firewall komplett auf Standardeinstellungen zurücksetzen
-netsh advfirewall reset
+Sicherung auf dem Desktop erstellen (**PowerShell als Administrator**):
 
-:: Verifikation
-netsh advfirewall show allprofiles
-
-:: Rollback
-netsh advfirewall import "%USERPROFILE%\Desktop\firewall-backup.wfw"
+```powershell
+netsh advfirewall export "$env:USERPROFILE\Desktop\firewall-backup.wfw"
 ```
+
+Erst nach Prüfung der Sicherungsdatei zurücksetzen:
+
+```powershell
+netsh advfirewall reset
+```
+
+Falls der Reset rückgängig gemacht werden muss:
+
+```powershell
+netsh advfirewall import "$env:USERPROFILE\Desktop\firewall-backup.wfw"
+```
+
