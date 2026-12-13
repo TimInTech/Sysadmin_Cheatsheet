@@ -65,17 +65,7 @@ cleanmgr /sagerun:1
 
 ### 3.2 Temporäre Dateien
 
-```cmd
-:: Pruefung: Inhalt vorher ansehen
-dir %temp%
-
-:: Temporaere Dateien loeschen (gesperrte Dateien bleiben stehen, das ist normal)
-del /q /f /s %temp%\*
-del /q /f /s C:\Windows\Temp\*
-
-:: Verifikation
-dir %temp%
-```
+Für die normale Bereinigung **Einstellungen → System → Speicher → Temporäre Dateien** öffnen. Dort die Kategorien einzeln prüfen und erst dann löschen. Den Temp-Ordner nicht pauschal per `del` leeren.
 
 ### 3.3 Vorherige Windows-Installation (Windows.old)
 
@@ -106,24 +96,7 @@ Wenn Druckaufträge in der Warteschlange festhängen und sich nicht löschen las
 
 > **Warnung:** Der optionale `del /S`-Befehl löscht alle Dateien in der Druckerwarteschlange ohne Rueckfrage. Pfad vor dem Ausführen prüfen.
 
-```cmd
-:: Druckerwarteschlangendienst stoppen
-net stop spooler
-
-:: Backup der aktuellen Warteschlange fuer Analyse/Rollback
-xcopy "%systemroot%\System32\Spool\Printers" "%temp%\Printers-Spool-Backup" /E /I /H
-
-:: (Optional: Hängende Druckjobs manuell löschen)
-del /Q /F /S "%systemroot%\System32\Spool\Printers\*.*"
-
-:: Dienst wieder starten
-net start spooler
-
-:: Verifikation
-dir "%systemroot%\System32\Spool\Printers"
-```
-
-Rollback: Falls ein Auftrag faelschlich geloescht wurde, Dateien aus `%temp%\Printers-Spool-Backup` zurueckkopieren und den Spooler erneut starten.
+Öffne **Einstellungen → Bluetooth und Geräte → Drucker und Scanner**, wähle den Drucker und entferne nur den hängenden Auftrag aus der Warteschlange. Falls nötig, starte den PC neu. Das Löschen aller Druckjobs per Skript ist eine gesonderte Reparatur und gehört nicht zu diesem einfachen Ablauf.
 
 ## 5. Erweiterte Diagnosen
 
