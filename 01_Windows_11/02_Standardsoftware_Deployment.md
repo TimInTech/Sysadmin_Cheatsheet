@@ -6,27 +6,53 @@
 
 ## Die wichtigsten winget-Befehle
 
+**Jeden Block einzeln ausführen.** Kopiere nur die Aktion, die du gerade brauchst.
+
+### 1. Prüfen, ob winget verfügbar ist
+
 ```powershell
-# Ist winget verfügbar?
 winget --version
+```
 
-# Programm suchen
+Erscheint eine Versionsnummer, kannst du weitermachen. Bei „Befehl nicht gefunden“ siehe [Wenn winget fehlt](#wenn-winget-fehlt).
+
+### 2. Ein Programm suchen
+
+```powershell
 winget search Firefox
+```
 
-# Programm installieren
+### 3. Firefox installieren
+
+```powershell
 winget install --id Mozilla.Firefox --exact
+```
 
-# Verfügbare Programmupdates anzeigen
+**Firefox ist hier ein konkretes Beispiel.** Für ein anderes Programm zuerst mit `winget search` die richtige Paket-ID ermitteln. Die Firefox-Zeile nicht ausführen, wenn du Firefox nicht installieren möchtest.
+
+### 4. Verfügbare Programmupdates nur anzeigen
+
+```powershell
 winget upgrade
+```
 
-# Alle verfügbaren Programmupdates installieren
+Dieser Befehl installiert noch nichts.
+
+### 5. Alle verfügbaren Programmupdates installieren
+
+```powershell
 winget upgrade --all
+```
 
-# Nur Firefox aktualisieren
+Starte diesen Befehl nur, wenn du **alle angezeigten Programme** aktualisieren möchtest. Manche Installationsprogramme fragen nach Administratorrechten oder einer Bestätigung.
+
+### 6. Nur Firefox aktualisieren
+
+```powershell
 winget upgrade --id Mozilla.Firefox --exact
 ```
 
-`winget upgrade` zeigt zuerst die verfügbaren Updates. `winget upgrade --all` startet die Installationen; Rückfragen einzelner Installationsprogramme sind möglich. winget erfasst nicht zwingend jedes installierte Programm.
+Nur verwenden, wenn Firefox installiert ist. Für andere Programme die passende Paket-ID einsetzen.
 
 ## Programme auf einem neuen PC wieder installieren
 
