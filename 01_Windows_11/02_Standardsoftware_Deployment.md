@@ -1,89 +1,113 @@
-# Windows 11: Programme installieren und aktualisieren
+# Windows 11: Programme installieren
 
 [Zur Windows-Übersicht](README.md) · [Windows und Treiber aktualisieren](01_Update_und_Upgrade.md)
 
-Öffne **PowerShell** über das Startmenü. Die Befehle in diesem Kapitel brauchen keine zusätzlichen PowerShell-Module. Bei einer Installation kann Windows nach Administratorrechten fragen.
+**Diese Apps sind Beispiele, keine Pflichtliste.** Wähle nur Programme aus, die du wirklich installieren möchtest. **Kopiere immer nur einen Codeblock.** Die Befehle funktionieren in PowerShell; Windows fragt bei Bedarf nach Administratorrechten.
 
-## Die wichtigsten winget-Befehle
+## 1. Prüfen, ob winget funktioniert
 
-**Jeden Block einzeln ausführen.** Kopiere nur die Aktion, die du gerade brauchst.
-
-### 1. Prüfen, ob winget verfügbar ist
+Öffne PowerShell über das Startmenü und füge diesen Befehl ein:
 
 ```powershell
 winget --version
 ```
 
-Erscheint eine Versionsnummer, kannst du weitermachen. Bei „Befehl nicht gefunden“ siehe [Wenn winget fehlt](#wenn-winget-fehlt).
+Erscheint eine Versionsnummer, kannst du Apps installieren. Falls „winget wurde nicht erkannt“ erscheint, siehe [Wenn winget fehlt](#wenn-winget-fehlt).
 
-### 2. Ein Programm suchen
+## 2. Beispiele: eine App installieren
+
+Jeder Block installiert **genau die App in seiner Überschrift**. Wähle nur gewünschte Apps aus. Der Download und die Installation erfolgen über die in winget hinterlegte Paketquelle; prüfe Bestätigungen im Fenster.
+
+### Browser: Google Chrome
 
 ```powershell
-winget search Firefox
+winget install --id Google.Chrome --exact
 ```
 
-### 3. Firefox installieren
+### Browser: Mozilla Firefox
 
 ```powershell
 winget install --id Mozilla.Firefox --exact
 ```
 
-**Firefox ist hier ein konkretes Beispiel.** Für ein anderes Programm zuerst mit `winget search` die richtige Paket-ID ermitteln. Die Firefox-Zeile nicht ausführen, wenn du Firefox nicht installieren möchtest.
+### Passwörter: Bitwarden
 
-### 4. Verfügbare Programmupdates nur anzeigen
+```powershell
+winget install --id Bitwarden.Bitwarden --exact
+```
+
+### Videos und Musik: VLC
+
+```powershell
+winget install --id VideoLAN.VLC --exact
+```
+
+### ZIP-Dateien: 7-Zip
+
+```powershell
+winget install --id 7zip.7zip --exact
+```
+
+### Office: LibreOffice
+
+```powershell
+winget install --id TheDocumentFoundation.LibreOffice --exact
+```
+
+### Windows-Zusatzfunktionen: PowerToys
+
+```powershell
+winget install --id Microsoft.PowerToys --exact
+```
+
+**Hinweis:** Eine installierte App ist damit noch nicht eingerichtet. Bei Bitwarden benötigst du beispielsweise dein eigenes Konto; Passwörter werden durch den Befehl nicht übertragen.
+
+## 3. Andere App suchen
+
+Suche zum Beispiel nach Thunderbird:
+
+```powershell
+winget search Thunderbird
+```
+
+Die Ausgabe zeigt den exakten Paketnamen und die ID. Damit lässt sich gezielt eine andere App auswählen. Bitte keinen Beispielnamen blind durch einen geratenen Namen ersetzen.
+
+## 4. Programme später aktualisieren
+
+Zuerst nur anzeigen, was verfügbar ist:
 
 ```powershell
 winget upgrade
 ```
 
-Dieser Befehl installiert noch nichts.
-
-### 5. Alle verfügbaren Programmupdates installieren
+Wenn **alle angezeigten Programme** aktualisiert werden sollen:
 
 ```powershell
 winget upgrade --all
 ```
 
-Starte diesen Befehl nur, wenn du **alle angezeigten Programme** aktualisieren möchtest. Manche Installationsprogramme fragen nach Administratorrechten oder einer Bestätigung.
+winget erfasst nicht zwingend jedes installierte Programm. Für Microsoft-Store-Apps zusätzlich **Microsoft Store → Bibliothek → Updates abrufen** prüfen. Für Windows und Treiber siehe [Updates und Treiber](01_Update_und_Upgrade.md).
 
-### 6. Nur Firefox aktualisieren
+## 5. Programme auf einen neuen PC übernehmen
 
-```powershell
-winget upgrade --id Mozilla.Firefox --exact
-```
-
-Nur verwenden, wenn Firefox installiert ist. Für andere Programme die passende Paket-ID einsetzen.
-
-## Programme auf einem neuen PC wieder installieren
-
-Auf dem bisherigen PC eine Paketliste auf dem Desktop speichern:
+**Optional für einen Gerätewechsel.** Auf dem alten PC eine Liste der erkannten Apps auf dem Desktop speichern:
 
 ```powershell
 winget export --output "$env:USERPROFILE\Desktop\programme.json"
 ```
 
-Kopiere **programme.json** auf den Desktop des neuen PCs. Dort installierst du die erkannten Programme mit:
+Die Datei `programme.json` auf den Desktop des neuen PCs kopieren. Dort nur ausführen, wenn die Liste geprüft wurde und die enthaltenen Apps gewünscht sind:
 
 ```powershell
 winget import --import-file "$env:USERPROFILE\Desktop\programme.json"
 ```
 
-Der Export enthält Paketkennungen, **keine persönlichen Dateien, Programmeinstellungen oder Lizenzschlüssel**. winget meldet Programme, die es nicht zuordnen kann; diese installierst du einzeln.
-
-## Einzelne Installationsdateien
-
-Wenn ein Programm nicht über winget verfügbar ist: Lade die Installationsdatei von der **offiziellen Herstellerseite** herunter, prüfe den Herausgeber im Windows-Dialog und starte die Datei per Doppelklick. Unbekannte Downloadportale und pauschale Installationsskripte sind dafür nicht nötig.
-
-## Microsoft Store und winget
-
-Öffne den **Microsoft Store → Bibliothek → Updates abrufen**. Prüfe Store-Apps separat, auch wenn winget bei einigen Store-Apps Updates anzeigt. Für Windows-Updates und Treiber siehe [Windows 11: Updates und Treiber](01_Update_und_Upgrade.md).
+Die Liste enthält keine persönlichen Dateien, Programmeinstellungen oder Lizenzschlüssel. Nicht erkannte Apps müssen einzeln installiert werden.
 
 ## Wenn winget fehlt
 
-Öffne den **Microsoft Store**, suche **App-Installer** von Microsoft und installiere oder aktualisiere ihn. Schließe PowerShell, öffne sie neu und prüfe:
+Öffne **Microsoft Store**, suche **App-Installer** von Microsoft und installiere oder aktualisiere ihn. Schließe PowerShell, öffne sie neu und prüfe erneut mit `winget --version`.
 
-```powershell
-winget --version
-```
+## Wenn eine App nicht über winget verfügbar ist
 
-Hinweise zum gezielten Entfernen vorinstallierter Apps stehen im [Skript-Baukasten](12_Skript_Baukasten_Aufraeumen_und_Datenschutz.md). Das gehört nicht zum normalen Updateablauf.
+Lade die Installationsdatei von der **offiziellen Herstellerseite** herunter. Prüfe den Herausgeber im Windows-Dialog und starte die Datei per Doppelklick. Zusätzliche Skriptfreigaben sind dafür nicht erforderlich.
