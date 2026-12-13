@@ -111,13 +111,18 @@ winmgmt /verifyrepository
 Falls die Prüfung ausdrücklich eine Inkonsistenz meldet und ein Backup vorliegt, kann ein Administrator gezielt `winmgmt /salvagerepository` prüfen. `winmgmt /resetrepository` gehört nicht in eine Kopieranleitung: Der Reset kann installierte Programme beeinträchtigen.
 
 ### 5.2 Event-Logs via PowerShell auslesen
-Häufige Abstürze oder Fehler im System lassen sich am besten über das Windows Ereignisprotokoll (Event Viewer) nachvollziehen.
-```powershell
-# Die letzten 20 Fehler- und kritischen Einträge im System-Log anzeigen
-Get-EventLog -LogName System -EntryType Error,Critical -Newest 20
+Häufige Abstürze oder Fehler lassen sich über die Windows-Ereignisanzeige prüfen. **Jeden Block einzeln ausführen.**
 
-# Nach einem bestimmten Fehlercode (z.B. EventID 1001 für Bluescreens) suchen
-Get-EventLog -LogName System | Where-Object {$_.EventID -eq 1001} | Select-Object TimeGenerated, Message -First 5
+Die letzten 20 Fehler und kritischen Einträge anzeigen:
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2} -MaxEvents 20
+```
+
+Ereignis-ID 1001 anzeigen:
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 5 | Select-Object TimeCreated, Message
 ```
 
 ### 5.3 Erweiterte Event-Abfrage mit Get-WinEvent
