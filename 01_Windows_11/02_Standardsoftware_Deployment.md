@@ -1,88 +1,63 @@
-# 02 Standardsoftware Deployment (Windows 11)
+# Windows 11: Programme installieren und aktualisieren
 
-Windows 11 bringt den Paketmanager `winget` mit, der die Softwareverteilung revolutioniert.
+[Zur Windows-Übersicht](README.md) · [Windows und Treiber aktualisieren](01_Update_und_Upgrade.md)
 
-## 1. Winget initialisieren (Erster Start)
+Öffne **PowerShell** über das Startmenü. Die Befehle in diesem Kapitel brauchen keine zusätzlichen PowerShell-Module. Bei einer Installation kann Windows nach Administratorrechten fragen.
 
-Oft ist `winget` bei einer frischen Windows-Installation noch nicht sofort ausführbar, nicht aktuell oder verlangt beim ersten Start eine interaktive Bestätigung (Zustimmung zu den Lizenzbedingungen). Folgende Befehle lösen dieses Problem:
-
-### 1.1 Nutzungsbedingungen automatisch akzeptieren
-Wenn `winget` zwar vorhanden ist, aber beim ersten Start in Skripten hängen bleibt, nutze diesen Befehl, um die Bedingungen (Source Agreements) global zu akzeptieren:
-```powershell
-# Führt eine leere Suche aus und akzeptiert dabei alle Bedingungen für zukünftige Aufrufe
-winget search "winget" --accept-source-agreements
-```
-
-### 1.2 Winget nachinstallieren / aktualisieren
-Falls der Befehl `winget` nicht gefunden wird (z.B. in frühen Windows 11 / 10 Versionen), muss der "App Installer" über den Store oder PowerShell erzwungen aktualisiert werden:
-```powershell
-# Variante 1: Winget / App Installer über PowerShell direkt aus dem Netz herunterladen und installieren
-$progressPreference = 'silentlyContinue'
-Invoke-WebRequest -Uri https://github.com/microsoft/winget-cli/releases/latest/download/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle -OutFile .\winget.msixbundle
-Add-AppxPackage .\winget.msixbundle
-rm .\winget.msixbundle
-
-# Variante 2: Microsoft Store zwingen, den App Installer sofort zu aktualisieren (Wartet im Hintergrund)
-Get-CimInstance -Namespace "Root\cimv2\mdm\dmmap" -ClassName "MDM_EnterpriseModernAppManagement_AppManagement01" | Invoke-CimMethod -MethodName UpdateScanMethod
-```
-
-## 2. Winget Grundlagen```powershell
-# Nach einer Software suchen
-winget search "Firefox"
-
-# Software stillschweigend (silent) installieren und EULA akzeptieren
-winget install --id Mozilla.Firefox -e --accept-source-agreements --accept-package-agreements --silent
-
-# Alle installierten Programme aktualisieren
-winget upgrade --all --silent
-```
-
-## 3. Bulk-Installationen (JSON / YAML)
-
-Winget unterstützt den Export und Import von Software-Listen, um einen neuen Rechner sofort einsatzbereit zu machen.
+## Die wichtigsten winget-Befehle
 
 ```powershell
-# Die aktuelle Software-Liste als JSON exportieren
-winget export -o C:\temp\software.json
+# Ist winget verfügbar?
+winget --version
 
-# Software aus einer Liste gebündelt auf einem neuen Rechner installieren
-winget import -i C:\temp\software.json --accept-source-agreements --accept-package-agreements
+# Programm suchen
+winget search Firefox
+
+# Programm installieren
+winget install --id Mozilla.Firefox --exact
+
+# Verfügbare Programmupdates anzeigen
+winget upgrade
+
+# Alle verfügbaren Programmupdates installieren
+winget upgrade --all
+
+# Nur Firefox aktualisieren
+winget upgrade --id Mozilla.Firefox --exact
 ```
 
-## 4. Windows Bloatware entfernen
+`winget upgrade` zeigt zuerst die verfügbaren Updates. `winget upgrade --all` startet die Installationen; Rückfragen einzelner Installationsprogramme sind möglich. winget erfasst nicht zwingend jedes installierte Programm.
 
-Um Bloatware und vorinstallierte Apps bei einer Neuinstallation loszuwerden, kann PowerShell helfen.
+## Programme auf einem neuen PC wieder installieren
 
-> **Warnung:** `Remove-AppxPackage` entfernt Apps fuer den aktuellen Benutzer, `Remove-AppxProvisionedPackage` entfernt sie fuer neue Benutzerprofile aus dem Online-Image. Vorher Paketliste exportieren und nachher Store-/Standard-App-Funktionen testen.
+Auf dem bisherigen PC eine Paketliste auf dem Desktop speichern:
 
 ```powershell
-# Backup: aktuelle AppX-Paketlisten sichern
-Get-AppxPackage | Select-Object Name, PackageFullName | Export-Csv C:\temp\appx-user-before.csv -NoTypeInformation
-Get-AppxProvisionedPackage -Online | Select-Object DisplayName, PackageName | Export-Csv C:\temp\appx-provisioned-before.csv -NoTypeInformation
-
-# Eine spezifische vorinstallierte App entfernen (z.B. TikTok)
-Get-AppxPackage *tiktok* | Remove-AppxPackage
-
-# Appx aus dem Windows-Image entfernen, damit sie bei neuen Benutzern nicht mehr auftaucht
-Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like "*tiktok*" | Remove-AppxProvisionedPackage -Online
-
-# Mehrere unerwünschte Apps auf einmal löschen
-$bloatware = @(
-    "*bing*",
-    "*zunevideo*",
-    "*solitaire*",
-    "*xboxapp*"
-)
-foreach ($app in $bloatware) {
-    Get-AppxPackage $app | Remove-AppxPackage
-}
-
-# Verifikation
-Get-AppxPackage *tiktok*
-Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like "*tiktok*"
-
-# Rollback fuer entfernte Benutzer-App, falls das Paket noch provisioniert oder verfuegbar ist
-Get-AppxPackage -AllUsers *tiktok* | ForEach-Object {
-    Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"
-}
+winget export --output "$env:USERPROFILE\Desktop\programme.json"
 ```
+
+Kopiere **programme.json** auf den Desktop des neuen PCs. Dort installierst du die erkannten Programme mit:
+
+```powershell
+winget import --import-file "$env:USERPROFILE\Desktop\programme.json"
+```
+
+Der Export enthält Paketkennungen, **keine persönlichen Dateien, Programmeinstellungen oder Lizenzschlüssel**. winget meldet Programme, die es nicht zuordnen kann; diese installierst du einzeln.
+
+## Einzelne Installationsdateien
+
+Wenn ein Programm nicht über winget verfügbar ist: Lade die Installationsdatei von der **offiziellen Herstellerseite** herunter, prüfe den Herausgeber im Windows-Dialog und starte die Datei per Doppelklick. Unbekannte Downloadportale und pauschale Installationsskripte sind dafür nicht nötig.
+
+## Microsoft Store und winget
+
+Öffne den **Microsoft Store → Bibliothek → Updates abrufen**. Prüfe Store-Apps separat, auch wenn winget bei einigen Store-Apps Updates anzeigt. Für Windows-Updates und Treiber siehe [Windows 11: Updates und Treiber](01_Update_und_Upgrade.md).
+
+## Wenn winget fehlt
+
+Öffne den **Microsoft Store**, suche **App-Installer** von Microsoft und installiere oder aktualisiere ihn. Schließe PowerShell, öffne sie neu und prüfe:
+
+```powershell
+winget --version
+```
+
+Hinweise zum gezielten Entfernen vorinstallierter Apps stehen im [Skript-Baukasten](12_Skript_Baukasten_Aufraeumen_und_Datenschutz.md). Das gehört nicht zum normalen Updateablauf.
