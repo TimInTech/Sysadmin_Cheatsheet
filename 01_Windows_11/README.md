@@ -7,7 +7,7 @@
 **Schnellstart nach einer Neuinstallation:** [Windows, Treiber und Programme aktualisieren](01_Update_und_Upgrade.md). Für regelmäßige Updates steht dort auch eine kurze Tabelle mit den wichtigsten Befehlen.
 
 - [01 Updates und Treiber](01_Update_und_Upgrade.md): Windows Update, optionale Treiber, Store-Apps, `winget upgrade --all` und Hilfe bei blockierten PowerShell-Skripten.
-- [02 Programme installieren](02_Standardsoftware_Deployment.md): winget-Grundbefehle, Paketliste exportieren und auf einem neuen PC importieren.
+- [02 Programme installieren](02_Standardsoftware_Deployment.md): App-Beispiele mit jeweils einem Installationsbefehl und einfache Updates.
 - [03 Systemreparatur und Wartung](03_Systemreparatur_und_Wartung.md): DISM, SFC und Datenträgerprüfung.
 - [04 Netzwerk und Reset](04_Netzwerk_und_Reset.md): DNS, WLAN und Netzwerkdiagnose.
 - [05 Benutzer und Rechteverwaltung](05_Benutzer_und_Rechteverwaltung.md).
