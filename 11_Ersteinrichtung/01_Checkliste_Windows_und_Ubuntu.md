@@ -24,7 +24,7 @@ Immer zuerst, mit Internetverbindung. Danach neu starten.
 
 ### Windows (Updates und Treiber)
 
-Alle Updates und Treiber in einem Durchlauf: [Windows komplett aktualisieren](../01_Windows_11/01_Update_und_Upgrade.md#1-nach-der-neuinstallation-alles-in-einem-durchlauf). Danach zusätzlich Hersteller-Treiber (Grafik, Chipsatz) von der Seite des Herstellers, falls Windows Update keine passenden findet. Links: [Download-Links](../04_Rettungsmedien_und_Live_Systeme/04_Download_Links.md).
+Windows Update, Treiber und Programme Schritt für Schritt: [Windows komplett aktualisieren](../01_Windows_11/01_Update_und_Upgrade.md#nach-einer-windows-neuinstallation). Danach zusätzlich Hersteller-Treiber (Grafik, Chipsatz) von der Seite des Herstellers, falls Windows Update keine passenden findet. Links: [Download-Links](../04_Rettungsmedien_und_Live_Systeme/04_Download_Links.md).
 
 ### Ubuntu (Updates und Treiber)
 
@@ -143,13 +143,19 @@ Die Datei [programme.winget.json](programme.winget.json) in diesem Ordner enthä
 
 Zum Importieren (PowerShell, im Ordner der Datei oder mit vollem Pfad):
 
-```powershell
-# Datei vorher prüfen und unerwünschte Zeilen löschen
-notepad .\programme.winget.json
+Öffne die Paketliste zuerst und prüfe, ob du **alle** darin enthaltenen Programme installieren möchtest:
 
-# Importieren, ohne Rückfragen
-winget import -i .\programme.winget.json --accept-source-agreements --accept-package-agreements
+```powershell
+notepad .\programme.winget.json
 ```
+
+Erst wenn die Liste passt, importiere sie als **separate Aktion**:
+
+```powershell
+winget import --import-file .\programme.winget.json
+```
+
+Wenn du nur einzelne Apps möchtest, nutze stattdessen die [einzelnen Installationsbefehle](../01_Windows_11/02_Standardsoftware_Deployment.md#2-beispiele-eine-app-installieren).
 
 Einzelne Programme, die winget nicht findet oder nicht installieren kann, meldet der Befehl am Ende. Er läuft trotzdem weiter. Installationen brauchen teilweise Administratorrechte (Bestätigung per Fenster). Alle Paket-IDs wurden im offiziellen `winget-pkgs`-Verzeichnis geprüft. Der Import selbst ist unter Windows *nicht getestet*.
 
