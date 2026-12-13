@@ -26,6 +26,9 @@
 
 ## Gut zu wissen
 
+Der [Prüfstatus](PRUEFSTATUS.md) zeigt, welche Dokumente automatisch geprüft wurden und welche Windows-Befehle noch einen Praxistest auf echter Hardware brauchen.
+
+
 - **Einfache Sprache zuerst, Technik darunter.** Jede Seite beginnt mit einer kurzen Erklärung.
 - **Nichts erfunden.** Befehle sind gegen Hilfe oder Dokumentation geprüft. Was nicht getestet ist, steht dabei.
 - **Freie KI ohne Konto:** [Anleitung](09_KI_CLI_Slash-Befehle/00_Freie_KI_ohne_Konto.md).
