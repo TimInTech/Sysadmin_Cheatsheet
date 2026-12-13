@@ -4,7 +4,7 @@ Stand: 13. Dezember 2026.
 
 ## Automatisch geprüft
 
-- Alle 106 Markdown-Dateien: interne Dateilinks und geschlossene Codeblöcke mit `python3 scripts/check_docs.py`. Der Check läuft bei Push und Pull Request in GitHub Actions.
+- Alle Markdown-Dateien: interne Dateilinks und geschlossene Codeblöcke mit `python3 scripts/check_docs.py`. Der Check läuft bei Push und Pull Request in GitHub Actions.
 - Markdown-Format: bestehender markdownlint-Workflow.
 - Linux-Toolkit: Shell-Syntaxprüfung und `toolkit/tests/linux/test-ssh-config.sh` lokal erfolgreich.
 - Windows-Installationsbeispiele: die sieben Paket-IDs für Chrome, Firefox, Bitwarden, VLC, 7-Zip, LibreOffice und PowerToys wurden gegen die Paketpfade im offiziellen `microsoft/winget-pkgs`-Repository geprüft.
