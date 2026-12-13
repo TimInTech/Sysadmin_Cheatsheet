@@ -9,7 +9,9 @@
 </div>
 
 > [!IMPORTANT]
-> **Windows neu installiert?** Zuerst alle Updates und Treiber holen: [Windows komplett aktualisieren](01_Windows_11/01_Update_und_Upgrade.md#1-nach-der-neuinstallation-alles-in-einem-durchlauf). Danach die [Ersteinrichtung](11_Ersteinrichtung/01_Checkliste_Windows_und_Ubuntu.md). Installationsmedien und Rettungswerkzeuge: [Download-Links](04_Rettungsmedien_und_Live_Systeme/04_Download_Links.md).
+> **Windows neu installiert?** Starte mit Windows Update, prüfe Treiber und installiere nur gewünschte Apps: [Windows komplett aktualisieren](01_Windows_11/01_Update_und_Upgrade.md#nach-einer-windows-neuinstallation). Danach die [Ersteinrichtung](11_Ersteinrichtung/01_Checkliste_Windows_und_Ubuntu.md). Installationsmedien und Rettungswerkzeuge: [Download-Links](04_Rettungsmedien_und_Live_Systeme/04_Download_Links.md).
+
+**Für private Windows-Rechner:** [1. Windows und Treiber](01_Windows_11/01_Update_und_Upgrade.md) → [2. gewünschte Apps](01_Windows_11/02_Standardsoftware_Deployment.md) → [3. Datensicherung](11_Ersteinrichtung/01_Checkliste_Windows_und_Ubuntu.md). In den Anleitungen gilt: pro Codeblock nur die ausdrücklich beschriebene Aktion ausführen. Die übrigen Kapitel richten sich teils an erfahrene Administratoren und sind keine allgemeine Installationsliste.
 
 ## Themen
 
