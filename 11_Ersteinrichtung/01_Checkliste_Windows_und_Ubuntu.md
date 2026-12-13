@@ -2,7 +2,7 @@
 
 Diese Checkliste führt dich in fester Reihenfolge durch die ersten Stunden mit einem frisch installierten Rechner. Die Reihenfolge ist wichtig: Erst Updates und Treiber, dann Sicherheit, dann Programme, dann Feinschliff. So musst du nichts doppelt machen.
 
-> **Hinweis:** Die Befehle wurden gegen die Hilfe der Werkzeuge unter Ubuntu und die winget-Paketliste geprüft. Windows-Befehle konnten auf dem Ubuntu-Testrechner nicht ausgeführt werden und sind als *nicht getestet* gekennzeichnet, wo sie neu sind. Die bewährten Windows-Update-Befehle stehen unter [Update und Upgrade](../01_Windows_11/01_Update_und_Upgrade.md).
+> **Hinweis:** Die Befehle wurden gegen die Hilfe der Werkzeuge unter Ubuntu und die winget-Paketliste geprüft. Windows-Befehle konnten auf dem Ubuntu-Testrechner nicht ausgeführt werden und sind als *nicht getestet* gekennzeichnet, wo sie neu sind. Die einfachen Windows-Update-Schritte stehen unter [Update und Upgrade](../01_Windows_11/01_Update_und_Upgrade.md).
 
 > **Warnung:** Die Schritte 1 bis 3 ändern Systemeinstellungen. Notiere dir vorher den Recovery-Key von BitLocker bzw. das Passwort der Festplattenverschlüsselung. Ohne diese Daten kommst du nach einem Fehler nicht mehr an deine Dateien.
 
@@ -20,7 +20,7 @@ Diese Checkliste führt dich in fester Reihenfolge durch die ersten Stunden mit 
 
 ## 1. Updates und Treiber
 
-Immer zuerst, mit Internetverbindung. Danach neu starten.
+Immer zuerst, mit Internetverbindung. Bei Aufforderung neu starten.
 
 ### Windows (Updates und Treiber)
 
@@ -28,27 +28,39 @@ Windows Update, Treiber und Programme Schritt für Schritt: [Windows komplett ak
 
 ### Ubuntu (Updates und Treiber)
 
+**Jeden Block einzeln ausführen.** Zuerst Paketlisten aktualisieren:
+
 ```bash
-# Paketlisten aktualisieren und alles einspielen
-sudo apt update && sudo apt full-upgrade -y
-
-# Snaps aktualisieren
-sudo snap refresh
-
-# Passende Treiber anzeigen (z. B. NVIDIA) und installieren
-ubuntu-drivers devices
-sudo ubuntu-drivers install
-
-# Firmware-Updates des Herstellers (Mainboard, SSD, Dockingstation)
-sudo fwupdmgr refresh
-sudo fwupdmgr get-updates
-sudo fwupdmgr update
-
-# Neustart
-sudo reboot
+sudo apt update
 ```
 
-`ubuntu-drivers install` ohne Angabe wählt den empfohlenen Treiber. Wer ihn selbst wählen will, listet erst mit `ubuntu-drivers list` die Pakete auf. Bei einem Rechner mit Secure Boot fragt Ubuntu bei NVIDIA-Treibern nach einem Passwort für die Schlüsselregistrierung (MOK) und verlangt nach dem Neustart eine Bestätigung im blauen Bildschirm. Das Passwort merken. Nicht getestet.
+Danach verfügbare Systempakete installieren. Die Liste und Rückfragen vor der Bestätigung lesen:
+
+```bash
+sudo apt full-upgrade
+```
+
+Falls Snap-Apps installiert sind:
+
+```bash
+sudo snap refresh
+```
+
+Optionale Treiber zuerst nur anzeigen:
+
+```bash
+ubuntu-drivers devices
+```
+
+Treiber nur bei Bedarf gezielt über **Zusätzliche Treiber** in den Systemeinstellungen auswählen. Gerade bei NVIDIA und Secure Boot kann beim nächsten Start eine Bestätigung zur Schlüsselregistrierung nötig sein.
+
+Firmware-Updates zuerst nur anzeigen:
+
+```bash
+fwupdmgr get-updates
+```
+
+Eine angebotene Firmware-Aktualisierung erst nach Backup und Prüfung des betroffenen Geräts installieren. Danach den Rechner bei Aufforderung neu starten.
 
 ## 2. Name, Zeit, Sprache
 
@@ -57,13 +69,6 @@ sudo reboot
 1. **Einstellungen -> System -> Info -> Diesen PC umbenennen**: einen kurzen Namen ohne Leerzeichen wählen.
 2. **Einstellungen -> Zeit und Sprache**: Zeitzone und Region prüfen.
 3. Benutzerkonto: ein normales Konto für den Alltag, nicht das Administratorkonto. Nähere Befehle: [Benutzer und Rechteverwaltung](../01_Windows_11/05_Benutzer_und_Rechteverwaltung.md).
-
-```powershell
-# Computername ändern (neu starten danach, PCNAME ersetzen)
-Rename-Computer -NewName "PCNAME" -Force
-```
-
-Nicht getestet.
 
 ### Ubuntu (Name, Zeit, Sprache)
 
@@ -93,9 +98,15 @@ Weitere Hinweise zur Belegung: [Tastaturbelegung DE/UK](../02_Linux/29_Tastaturb
 2. **BitLocker** bzw. Geräteverschlüsselung einschalten, wenn der Rechner ein Laptop ist. Recovery-Key **nicht** auf demselben Rechner speichern. Anleitung: [BitLocker und TPM](../01_Windows_11/09_BitLocker_und_TPM.md).
 3. Ein starkes Anmeldepasswort oder Windows Hello (PIN) einrichten.
 
+Defender-Status prüfen:
+
 ```powershell
-# Status prüfen
 Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled
+```
+
+Firewall-Status prüfen:
+
+```powershell
 Get-NetFirewallProfile | Select-Object Name, Enabled
 ```
 
