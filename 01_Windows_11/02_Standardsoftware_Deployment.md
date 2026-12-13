@@ -2,7 +2,9 @@
 
 [Zur Windows-Übersicht](README.md) · [Windows und Treiber aktualisieren](01_Update_und_Upgrade.md)
 
-**Diese Apps sind Beispiele, keine Pflichtliste.** Wähle nur Programme aus, die du wirklich installieren möchtest. **Kopiere immer nur einen Codeblock.** Die Befehle funktionieren in PowerShell; Windows fragt bei Bedarf nach Administratorrechten.
+![Beispielprogramme zur Auswahl; ein Codeblock installiert jeweils nur eine App](../assets/windows-programme.svg)
+
+**Das sind Beispiele, keine Pflichtliste.** Wähle nur Apps, die du möchtest. Kopiere jeweils **einen** Befehl in PowerShell und drücke Enter. Warte, bis er fertig ist, bevor du die nächste App auswählst.
 
 ## 1. Prüfen, ob winget funktioniert
 
@@ -16,7 +18,7 @@ Erscheint eine Versionsnummer, kannst du Apps installieren. Falls „winget wurd
 
 ## 2. Beispiele: eine App installieren
 
-Jeder Block installiert **genau die App in seiner Überschrift**. Wähle nur gewünschte Apps aus. Der Download und die Installation erfolgen über die in winget hinterlegte Paketquelle; prüfe Bestätigungen im Fenster.
+Jeder Block installiert nur die App in seiner Überschrift. Du musst nicht alle Beispiele ausführen.
 
 ### Browser: Google Chrome
 
