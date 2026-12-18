@@ -78,7 +78,19 @@ Get-ExecutionPolicy -List
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
-Ein vorhandenes Skript lässt sich aus seinem Ordner mit ` .\Skriptname.ps1` starten. Den Dateinamen durch den tatsächlichen Namen ersetzen. Gruppenrichtlinien haben Vorrang. Skripte vor dem Start prüfen.
+Das Skript aus dem [Skript-Baukasten](12_Skript_Baukasten_Aufraeumen_und_Datenschutz.md) lässt sich nach dem Speichern im selben Ordner zunächst als Trockenlauf starten. Öffne PowerShell in diesem Ordner.
+
+```powershell
+.\Skript-Baukasten.ps1
+```
+
+Für die tatsächliche Ausführung nach Prüfung der ausgewählten Schritte:
+
+```powershell
+.\Skript-Baukasten.ps1 -Schritte Apps -Ausfuehren
+```
+
+Andere geprüfte Skripte startest du mit ihrem jeweiligen Dateinamen. Gruppenrichtlinien haben Vorrang. Skripte vor dem Start prüfen.
 
 Quellen: [PSWindowsUpdate](https://github.com/mgajda83/PSWindowsUpdate) · [WinGet upgrade](https://learn.microsoft.com/de-de/windows/package-manager/winget/upgrade)
 
