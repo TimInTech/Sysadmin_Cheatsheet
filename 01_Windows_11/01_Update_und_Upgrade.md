@@ -8,7 +8,81 @@
 
 Diese Befehle funktionieren in **PowerShell**. Öffne PowerShell über das Startmenü. Nur wenn Windows für eine Installation Administratorrechte verlangt, starte sie als Administrator. Für normale Updates brauchst du kein zusätzliches PowerShell-Modul und musst die Ausführungsrichtlinie nicht ändern.
 
-## Nach einer Windows-Neuinstallation
+## Windows und Programme per PowerShell aktualisieren
+
+Öffne **Windows PowerShell 5.1 als Administrator**. Speichere offene Arbeiten. Für Windows-Updates wird das zusätzliche Community-Modul PSWindowsUpdate aus der PowerShell Gallery verwendet. Auf verwalteten Firmen-PCs gelten die Vorgaben der IT.
+
+### 1. Modul einmalig installieren
+
+```powershell
+Install-Module -Name PSWindowsUpdate -Repository PSGallery -Scope AllUsers
+Import-Module PSWindowsUpdate
+Add-WUServiceManager -MicrosoftUpdate
+```
+
+Bestätige die Installation aus der PowerShell Gallery, wenn du der Quelle vertraust. Bei späteren Sitzungen genügt `Import-Module PSWindowsUpdate`.
+
+### 2. Windows- und Microsoft-Updates installieren
+
+```powershell
+Get-WindowsUpdate -MicrosoftUpdate
+```
+
+Die Liste zeigt verfügbare Updates. Zur Installation aller angebotenen Updates aus dieser Suche inklusive angebotener Treiber:
+
+```powershell
+Get-WindowsUpdate -MicrosoftUpdate -AcceptAll -Install -IgnoreReboot
+```
+
+`-IgnoreReboot` verhindert den automatischen Neustart durch das Modul. Windows kann weitere Updates erst nach einem Neustart anbieten. Prüfe den Neustartbedarf mit `Get-WURebootStatus`, starte bei Bedarf selbst neu und wiederhole Schritt 2.
+
+### 3. Programme und verfügbare Store-Pakete aktualisieren
+
+```powershell
+winget upgrade
+```
+
+Nach Prüfung der Liste:
+
+```powershell
+winget upgrade --all --accept-source-agreements --accept-package-agreements
+```
+
+Winget erfasst nur erkannte Pakete mit verfügbaren Upgrades. Weitere Store-Apps lassen sich in der Store-Bibliothek aktualisieren.
+
+### 4. Ergebnis prüfen
+
+```powershell
+Get-WULastResults
+Get-WUHistory | Select-Object -First 30 | Format-Table -AutoSize
+```
+
+### Treiber separat prüfen
+
+```powershell
+Get-WindowsUpdate -MicrosoftUpdate -UpdateType Driver
+```
+
+Optionale Treiber nur bei Bedarf installieren. Dieser Befehl installiert die angebotenen Treiber ohne automatischen Neustart.
+
+```powershell
+Get-WindowsUpdate -MicrosoftUpdate -UpdateType Driver -AcceptAll -Install -IgnoreReboot
+```
+
+### PowerShell-Skriptdateien ausführen
+
+Einzelne Befehle brauchen keine Änderung der Ausführungsrichtlinie. Für geprüfte lokale Skripte kann auf einem privaten PC die Richtlinie für das aktuelle Fenster gesetzt werden.
+
+```powershell
+Get-ExecutionPolicy -List
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
+Ein vorhandenes Skript lässt sich aus seinem Ordner mit ` .\Skriptname.ps1` starten. Den Dateinamen durch den tatsächlichen Namen ersetzen. Gruppenrichtlinien haben Vorrang. Skripte vor dem Start prüfen.
+
+Quellen: [PSWindowsUpdate](https://github.com/mgajda83/PSWindowsUpdate) · [WinGet upgrade](https://learn.microsoft.com/de-de/windows/package-manager/winget/upgrade)
+
+## Alternative über die Windows-Einstellungen
 
 1. **Windows Update öffnen:** Führe diesen Befehl aus, klicke auf **Nach Updates suchen** und installiere angebotene Updates.
 
