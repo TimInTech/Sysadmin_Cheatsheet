@@ -21,7 +21,7 @@ Vorher: Wiederherstellungspunkt, Protokolldatei, Trockenlauf.
 
 ## 2. Vorbereitung
 
-1. Aktuelle Updates einspielen: [Windows komplett aktualisieren](01_Update_und_Upgrade.md#1-nach-der-neuinstallation-alles-in-einem-durchlauf).
+1. Aktuelle Updates einspielen: [Windows komplett aktualisieren](01_Update_und_Upgrade.md#windows-und-programme-per-powershell-aktualisieren).
 2. Programmliste bereitstellen. Du kannst [programme.winget.json](../11_Ersteinrichtung/programme.winget.json) kopieren und im selben Ordner wie `Skript-Baukasten.ps1` ablegen.
 3. PowerShell **als Administrator** öffnen (Windows PowerShell, nicht PowerShell 7) und Skripte nur für dieses Fenster erlauben:
 
